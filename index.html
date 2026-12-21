@@ -1,18 +1,29 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./xentry-app-icon-180.png">
-<meta name="theme-color" content="#050713">
+<meta name="theme-color" content="#070B1B">
 
-<title>XENTRY Market Intelligence</title>
+<title>XENTRY | Cosmic Market Intelligence</title>
 
 <style>
+:root {
+ --bg: #070B1B;
+ --panel: rgba(13,24,49,.78);
+ --blue: #176B9B;
+ --purple: #30216B;
+ --cyan: #51D9F5;
+ --gold: #D9AD55;
+ --white: #F2F7FF;
+ --muted: #9EADC8;
+ --border: rgba(81,217,245,.24);
+}
+
 * {
  box-sizing: border-box;
 }
@@ -23,13 +34,14 @@ html {
 
 body {
  margin: 0;
- background: #050713;
- color: #f5f5f5;
+ background: var(--bg);
+ color: var(--white);
  font-family: Arial, sans-serif;
  overflow-x: hidden;
 }
 
-/* GALAXY BACKGROUND */
+/* COSMIC BACKGROUND */
+
 #galaxy {
  position: fixed;
  inset: 0;
@@ -45,193 +57,372 @@ body {
  z-index: -3;
  pointer-events: none;
  background:
-  radial-gradient(ellipse at 20% 35%,
-   rgba(35,65,160,0.28), transparent 38%),
-  radial-gradient(ellipse at 75% 25%,
-   rgba(110,40,160,0.22), transparent 38%),
-  radial-gradient(ellipse at 50% 80%,
-   rgba(15,90,130,0.18), transparent 42%),
-  #050713;
+ radial-gradient(ellipse at 18% 30%,
+ rgba(23,107,155,.35), transparent 38%),
+ radial-gradient(ellipse at 78% 22%,
+ rgba(75,43,145,.32), transparent 40%),
+ radial-gradient(ellipse at 50% 85%,
+ rgba(31,130,160,.18), transparent 42%),
+ #070B1B;
  animation: nebulaMove 24s ease-in-out infinite alternate;
 }
 
 @keyframes nebulaMove {
- 0% {
-  transform: translate(-2%, -1%) scale(1);
- }
- 100% {
-  transform: translate(2%, 2%) scale(1.12);
- }
+ from { transform: translate(-2%,-1%) scale(1); }
+ to { transform: translate(2%,2%) scale(1.12); }
+}
+
+/* GRID OVERLAY */
+
+body::before {
+ content: "";
+ position: fixed;
+ inset: 0;
+ z-index: -1;
+ pointer-events: none;
+ background-image:
+ linear-gradient(rgba(81,217,245,.025) 1px, transparent 1px),
+ linear-gradient(90deg,rgba(81,217,245,.025) 1px, transparent 1px);
+ background-size: 55px 55px;
+ mask-image: linear-gradient(to bottom,black,transparent 90%);
 }
 
 /* HEADER */
+
 header {
  position: relative;
- padding: 25px 20px;
+ padding: 24px 20px 18px;
  display: flex;
  flex-direction: column;
  align-items: center;
- gap: 22px;
- background: rgba(5,7,19,0.35);
- border-bottom: 1px solid rgba(255,255,255,0.10);
- backdrop-filter: blur(8px);
+ gap: 20px;
+ background: rgba(7,11,27,.65);
+ border-bottom: 1px solid var(--border);
+ backdrop-filter: blur(15px);
 }
 
 .brand-logo {
  display: block;
- width: 520px;
+ width: 500px;
  max-width: 95%;
  height: auto;
  object-fit: contain;
- filter: drop-shadow(0 0 15px rgba(100,140,255,0.25));
+ filter: drop-shadow(0 0 18px rgba(81,217,245,.22));
 }
 
 /* NAVIGATION */
+
 nav {
  display: flex;
  justify-content: center;
- gap: 30px;
+ gap: 12px;
  flex-wrap: wrap;
 }
 
 nav a {
- color: #b9bfd2;
+ color: var(--muted);
  text-decoration: none;
- font-size: 12px;
+ font-size: 11px;
  letter-spacing: 2px;
- transition: 0.3s;
+ padding: 11px 18px;
+ border: 1px solid transparent;
+ border-radius: 4px;
+ transition: .3s;
 }
 
 nav a:hover {
- color: #e5bd68;
- text-shadow: 0 0 12px #d9ad55;
+ color: var(--cyan);
+ border-color: var(--border);
+ background: rgba(81,217,245,.07);
+ box-shadow: 0 0 18px rgba(81,217,245,.12);
+}
+
+/* MAIN */
+
+main {
+ position: relative;
+ max-width: 1180px;
+ margin: auto;
+ padding: 75px 24px 100px;
+}
+
+/* SYSTEM STATUS */
+
+.system-status {
+ display: flex;
+ align-items: center;
+ gap: 9px;
+ color: var(--cyan);
+ font-size: 10px;
+ letter-spacing: 2px;
+ margin-bottom: 28px;
+}
+
+.status-dot {
+ width: 7px;
+ height: 7px;
+ background: var(--cyan);
+ border-radius: 50%;
+ box-shadow: 0 0 12px var(--cyan);
+ animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+ 50% { opacity: .35; }
 }
 
 /* HERO */
-main {
+
+.hero {
  position: relative;
- max-width: 1100px;
- margin: auto;
- padding: 90px 22px;
+ padding: 38px 35px;
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ background:
+ linear-gradient(120deg,
+ rgba(15,35,70,.82),
+ rgba(31,22,75,.55),
+ rgba(8,20,42,.78));
+ box-shadow:
+ 0 0 40px rgba(23,107,155,.09),
+ inset 0 0 35px rgba(81,217,245,.025);
+ overflow: hidden;
+}
+
+.hero::before {
+ content: "";
+ position: absolute;
+ top: 0;
+ left: -100%;
+ width: 60%;
+ height: 1px;
+ background: linear-gradient(90deg,transparent,var(--cyan),transparent);
+ animation: scan 6s linear infinite;
+}
+
+@keyframes scan {
+ to { left: 150%; }
 }
 
 .tag {
- color: #e1b85f;
+ color: var(--cyan);
  letter-spacing: 4px;
- font-size: 11px;
+ font-size: 10px;
  text-transform: uppercase;
 }
 
 h1 {
- font-size: clamp(38px, 7vw, 70px);
- line-height: 1.08;
+ font-size: clamp(40px,7vw,76px);
+ line-height: 1.04;
  margin: 22px 0;
- text-shadow: 0 0 25px rgba(90,120,255,0.15);
+ letter-spacing: -2px;
+ text-shadow: 0 0 28px rgba(81,217,245,.14);
 }
 
 h1 span {
- color: #e2b85e;
+ color: var(--cyan);
+ text-shadow: 0 0 22px rgba(81,217,245,.35);
 }
 
 .intro {
- color: #aab1c6;
+ color: var(--muted);
  line-height: 1.9;
- max-width: 620px;
- font-size: 15px;
+ max-width: 650px;
+ font-size: 14px;
 }
 
 /* BUTTON */
+
 .button {
  display: inline-block;
- margin-top: 28px;
- padding: 15px 26px;
- background: linear-gradient(110deg,#d9ad55,#f2d18a);
- color: #111;
- border-radius: 5px;
+ margin-top: 25px;
+ padding: 15px 25px;
+ background: linear-gradient(110deg,#176B9B,#5141A0);
+ color: white;
+ border: 1px solid rgba(81,217,245,.5);
+ border-radius: 4px;
  text-decoration: none;
  font-weight: bold;
- font-size: 12px;
- letter-spacing: 1.5px;
- box-shadow: 0 0 25px rgba(217,173,85,0.20);
- transition: 0.3s;
+ font-size: 11px;
+ letter-spacing: 2px;
+ box-shadow: 0 0 24px rgba(23,107,155,.24);
+ transition: .3s;
 }
 
 .button:hover {
  transform: translateY(-3px);
- box-shadow: 0 0 35px rgba(217,173,85,0.45);
+ box-shadow: 0 0 30px rgba(81,217,245,.3);
+ background: linear-gradient(110deg,#2188B8,#624BC1);
+}
+
+/* DECORATIVE DATA STRIP */
+
+.data-strip {
+ display: grid;
+ grid-template-columns: repeat(3,1fr);
+ gap: 12px;
+ margin-top: 20px;
+}
+
+.data-item {
+ background: rgba(12,25,50,.65);
+ border: 1px solid rgba(81,217,245,.15);
+ padding: 16px;
+ border-radius: 6px;
+}
+
+.data-item small {
+ display: block;
+ color: var(--muted);
+ font-size: 9px;
+ letter-spacing: 1.5px;
+ margin-bottom: 9px;
+}
+
+.data-item strong {
+ color: var(--cyan);
+ font-size: 13px;
+ letter-spacing: 1px;
+}
+
+/* SECTION LABEL */
+
+.section-heading {
+ display: flex;
+ align-items: center;
+ gap: 15px;
+ margin-top: 75px;
+ margin-bottom: 22px;
+}
+
+.section-heading span {
+ color: var(--cyan);
+ font-size: 11px;
+ letter-spacing: 3px;
+ white-space: nowrap;
+}
+
+.section-heading::after {
+ content: "";
+ height: 1px;
+ flex: 1;
+ background: linear-gradient(90deg,var(--border),transparent);
 }
 
 /* CARDS */
+
 .cards {
  display: grid;
  grid-template-columns: repeat(3,1fr);
  gap: 18px;
- margin-top: 65px;
 }
 
 .card {
- background: rgba(16,22,43,0.62);
- border: 1px solid rgba(130,155,220,0.20);
- border-radius: 13px;
- padding: 28px;
- backdrop-filter: blur(12px);
- transition: 0.35s;
+ position: relative;
+ min-height: 220px;
+ padding: 27px;
+ border-radius: 8px;
+ border: 1px solid var(--border);
+ background: var(--panel);
+ backdrop-filter: blur(14px);
+ overflow: hidden;
+ transition: .35s;
+}
+
+.card::before {
+ content: "";
+ position: absolute;
+ width: 100px;
+ height: 100px;
+ right: -45px;
+ top: -45px;
+ border-radius: 50%;
+ background: rgba(81,217,245,.08);
+ filter: blur(15px);
 }
 
 .card:hover {
- transform: translateY(-7px);
- border-color: rgba(217,173,85,0.65);
- box-shadow: 0 10px 35px rgba(30,70,150,0.18);
+ transform: translateY(-6px);
+ border-color: rgba(81,217,245,.65);
+ box-shadow: 0 12px 35px rgba(23,107,155,.18);
+}
+
+.card-number {
+ color: var(--gold);
+ font-size: 10px;
+ letter-spacing: 2px;
 }
 
 .card h3 {
- color: #e0b85f;
+ color: var(--cyan);
  font-size: 14px;
- letter-spacing: 1px;
+ letter-spacing: 1.5px;
+ margin-top: 22px;
 }
 
 .card p {
- color: #aab1c6;
- font-size: 13px;
- line-height: 1.8;
+ color: var(--muted);
+ font-size: 12px;
+ line-height: 1.9;
 }
 
-/* SECTION LABEL */
-.section-label {
- margin-top: 85px;
- color: #e1b85f;
- font-size: 11px;
- letter-spacing: 4px;
+.card-line {
+ width: 35px;
+ height: 2px;
+ background: linear-gradient(90deg,var(--cyan),var(--purple));
+ margin-top: 20px;
+ box-shadow: 0 0 10px var(--cyan);
+}
+
+/* LOWER INFORMATION PANEL */
+
+.info-panel {
+ margin-top: 30px;
+ padding: 25px;
+ border: 1px solid rgba(217,173,85,.25);
+ border-radius: 8px;
+ background: rgba(35,29,58,.35);
+}
+
+.info-panel h3 {
+ color: var(--gold);
+ font-size: 12px;
+ letter-spacing: 2px;
+}
+
+.info-panel p {
+ color: var(--muted);
+ font-size: 12px;
+ line-height: 1.9;
 }
 
 /* FOOTER */
+
 footer {
- position: relative;
- border-top: 1px solid rgba(255,255,255,0.10);
+ border-top: 1px solid var(--border);
  padding: 30px 20px;
  text-align: center;
- color: #7e879f;
- font-size: 11px;
- line-height: 1.8;
- background: rgba(5,7,19,0.45);
+ color: #8392AD;
+ font-size: 10px;
+ letter-spacing: 1px;
+ line-height: 2;
+ background: rgba(7,11,27,.7);
 }
 
 /* TABLET */
-@media(max-width:1000px) {
- .brand-logo {
-  width: 480px;
- }
 
+@media(max-width:950px) {
  .cards {
   grid-template-columns: repeat(2,1fr);
  }
 }
 
 /* PHONE */
+
 @media(max-width:650px) {
  header {
-  padding: 22px 10px;
-  gap: 18px;
+  padding: 20px 10px;
+  gap: 14px;
  }
 
  .brand-logo {
@@ -239,50 +430,66 @@ footer {
  }
 
  nav {
-  gap: 18px;
+  gap: 3px;
  }
 
  nav a {
-  font-size: 11px;
+  font-size: 9px;
+  padding: 10px 11px;
   letter-spacing: 1px;
  }
 
  main {
-  padding: 65px 22px;
+  padding: 45px 16px 70px;
+ }
+
+ .hero {
+  padding: 27px 20px;
  }
 
  h1 {
-  font-size: 42px;
+  font-size: 43px;
+ }
+
+ .intro {
+  font-size: 13px;
+ }
+
+ .data-strip {
+  grid-template-columns: 1fr;
  }
 
  .cards {
   grid-template-columns: 1fr;
-  margin-top: 45px;
  }
 
  .card {
-  padding: 25px;
+  min-height: 190px;
+ }
+
+ .section-heading {
+  margin-top: 55px;
  }
 }
 
-/* SMALL PHONE */
 @media(max-width:390px) {
  h1 {
   font-size: 36px;
  }
 
- nav {
-  gap: 13px;
+ nav a {
+  padding: 9px 8px;
  }
 }
 
 /* REDUCED MOTION */
+
 @media(prefers-reduced-motion: reduce) {
  *,
  *::before,
  *::after {
-  animation-duration: 0.01ms !important;
-  transition-duration: 0.01ms !important;
+  animation-duration: .01ms !important;
+  transition-duration: .01ms !important;
   scroll-behavior: auto !important;
  }
 }
@@ -295,6 +502,7 @@ footer {
 <canvas id="galaxy"></canvas>
 
 <!-- HEADER -->
+
 <header>
 
  <img
@@ -306,63 +514,122 @@ footer {
  <nav>
   <a href="#">HOME</a>
   <a href="#analysis">ANALYSIS</a>
+  <a href="#research">RESEARCH</a>
   <a href="#education">EDUCATION</a>
  </nav>
 
 </header>
 
 <!-- MAIN -->
+
 <main>
 
- <div class="tag">
-  XENTRY MARKET INTELLIGENCE
+ <div class="system-status">
+  <span class="status-dot"></span>
+  INTERFACE ONLINE — DEMONSTRATION MODE
  </div>
 
- <h1>
-  Understand The<br>
-  <span>Market Better.</span>
- </h1>
+ <section class="hero">
 
- <p class="intro">
-  Welcome to XENTRY Market Intelligence.
-  Explore market structures, technical analysis
-  and historical market research in one platform.
- </p>
+  <div class="tag">
+   XENTRY MARKET INTELLIGENCE
+  </div>
 
- <a href="#analysis" class="button">
-  EXPLORE PLATFORM
- </a>
+  <h1>
+   MARKET<br>
+   <span>COMMAND CENTER.</span>
+  </h1>
 
- <div class="section-label">
-  INTELLIGENCE SYSTEMS
+  <p class="intro">
+   An intelligent research environment for exploring
+   market structures, technical concepts and historical
+   price behaviour. Discover the market through
+   knowledge, analysis and research.
+  </p>
+
+  <a href="#analysis" class="button">
+   ENTER INTELLIGENCE SYSTEM →
+  </a>
+
+ </section>
+
+ <!-- INFORMATION STRIP -->
+
+ <div class="data-strip">
+
+  <div class="data-item">
+   <small>PLATFORM</small>
+   <strong>XENTRY INTELLIGENCE</strong>
+  </div>
+
+  <div class="data-item">
+   <small>RESEARCH MODE</small>
+   <strong>HISTORICAL STUDY</strong>
+  </div>
+
+  <div class="data-item">
+   <small>SYSTEM STATUS</small>
+   <strong>INTERFACE ACTIVE</strong>
+  </div>
+
  </div>
 
- <section class="cards" id="analysis">
+ <!-- INTELLIGENCE SYSTEMS -->
+
+ <div class="section-heading" id="analysis">
+  <span>01 / INTELLIGENCE SYSTEMS</span>
+ </div>
+
+ <section class="cards">
 
   <div class="card">
+   <div class="card-number">MODULE 01</div>
    <h3>MARKET STRUCTURE</h3>
    <p>
     Explore trend direction, market phases,
     support and resistance through historical
-    market research.
+    market research and price structure studies.
    </p>
+   <div class="card-line"></div>
   </div>
 
-  <div class="card">
+  <div class="card" id="research">
+   <div class="card-number">MODULE 02</div>
    <h3>TECHNICAL RESEARCH</h3>
    <p>
-    Learn Wyckoff, Elliott Wave, Fibonacci,
-    Harmonic Patterns and liquidity concepts.
+    Explore Wyckoff, Elliott Wave, Fibonacci,
+    Harmonic Patterns, indicators and liquidity
+    concepts through educational material.
    </p>
+   <div class="card-line"></div>
   </div>
 
   <div class="card" id="education">
+   <div class="card-number">MODULE 03</div>
    <h3>MARKET EDUCATION</h3>
    <p>
     Understand price action, candlestick
-    patterns and historical market behaviour.
+    patterns, market terminology and historical
+    market behaviour.
    </p>
+   <div class="card-line"></div>
   </div>
+
+ </section>
+
+ <!-- INFORMATION -->
+
+ <section class="info-panel">
+
+  <h3>INTELLIGENCE PROTOCOL</h3>
+
+  <p>
+   XENTRY MARKET INTELLIGENCE is an educational
+   and historical research interface. Decorative
+   system indicators do not represent live market
+   feeds. Market analysis and research should not
+   be treated as guaranteed outcomes.
+  </p>
 
  </section>
 
@@ -371,11 +638,14 @@ footer {
 <footer>
  XENTRY MARKET INTELLIGENCE
  <br>
+ COSMIC COMMAND CENTER
+ <br>
  Historical research and educational purposes only.
  Not financial advice.
 </footer>
 
 <!-- GALAXY ANIMATION -->
+
 <script>
 (function() {
 
@@ -385,12 +655,14 @@ footer {
  let width;
  let height;
  let stars = [];
- let animationFrame;
+ let animationFrame = null;
  let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
 
- const starCount = window.innerWidth < 650 ? 90 : 180;
+ const reducedMotion =
+  window.matchMedia("(prefers-reduced-motion: reduce)");
 
  function resize() {
+
   width = window.innerWidth;
   height = window.innerHeight;
 
@@ -402,18 +674,25 @@ footer {
 
   ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
 
+  const starCount = width < 650 ? 75 : 150;
+
   stars = [];
 
   for(let i = 0; i < starCount; i++) {
+
    stars.push({
     x: Math.random() * width,
     y: Math.random() * height,
-    radius: Math.random() * 1.5 + 0.3,
-    speed: Math.random() * 0.25 + 0.05,
-    alpha: Math.random() * 0.8 + 0.2,
-    twinkle: Math.random() * 0.015 + 0.003,
-    direction: Math.random() > 0.5 ? 1 : -1
+    radius: Math.random() * 1.4 + .3,
+    speed: Math.random() * .22 + .04,
+    alpha: Math.random() * .7 + .2,
+    twinkle: Math.random() * .012 + .003,
+    direction: Math.random() > .5 ? 1 : -1,
+    color: Math.random() > .5
+     ? "81,217,245"
+     : "170,145,255"
    });
+
   }
  }
 
@@ -421,12 +700,12 @@ footer {
 
   ctx.clearRect(0,0,width,height);
 
-  for(let star of stars) {
+  for(const star of stars) {
 
    star.y += star.speed;
    star.alpha += star.twinkle * star.direction;
 
-   if(star.alpha >= 1 || star.alpha <= 0.2) {
+   if(star.alpha >= .95 || star.alpha <= .15) {
     star.direction *= -1;
    }
 
@@ -445,11 +724,11 @@ footer {
     Math.PI * 2
    );
 
-   ctx.fillStyle = "rgba(210,225,255," +
-    star.alpha + ")";
+   ctx.fillStyle =
+    "rgba(" + star.color + "," + star.alpha + ")";
 
-   ctx.shadowBlur = 8;
-   ctx.shadowColor = "rgba(100,150,255,0.8)";
+   ctx.shadowBlur = 9;
+   ctx.shadowColor = "rgba(" + star.color + ",.8)";
    ctx.fill();
 
   }
@@ -459,21 +738,39 @@ footer {
   animationFrame = requestAnimationFrame(draw);
  }
 
- resize();
-
- if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  draw();
+ function stop() {
+  if(animationFrame !== null) {
+   cancelAnimationFrame(animationFrame);
+   animationFrame = null;
+  }
  }
 
- window.addEventListener("resize", resize);
+ function start() {
+  if(!reducedMotion.matches &&
+     !document.hidden &&
+     animationFrame === null) {
+   draw();
+  }
+ }
+
+ resize();
+ start();
+
+ window.addEventListener("resize", function() {
+  resize();
+ });
 
  document.addEventListener("visibilitychange", function() {
   if(document.hidden) {
-   cancelAnimationFrame(animationFrame);
-  } else if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-   cancelAnimationFrame(animationFrame);
-   draw();
+   stop();
+  } else {
+   start();
   }
+ });
+
+ reducedMotion.addEventListener("change", function() {
+  stop();
+  start();
  });
 
 })();
