@@ -578,6 +578,134 @@ footer {
 
 })();
 </script>
+<!-- XENTRY MARKET STRUCTURE MODULE -->
+<section id="market-structure" style="
+    margin:30px 0;
+    padding:24px;
+    background:rgba(13,20,48,.92);
+    border:1px solid #176B9B;
+    border-radius:16px;
+    color:#d9f5ff;
+    font-family:Arial,sans-serif;
+">
 
+    <div style="color:#51D9F5;font-size:12px;letter-spacing:3px;">
+        XENTRY INTELLIGENCE / MODULE 01
+    </div>
+
+    <h2 style="margin:12px 0;color:#fff;">
+        MARKET STRUCTURE ANALYSIS
+    </h2>
+
+    <p style="color:#9bb4c8;font-size:13px;">
+        Educational market-structure demonstration using simulated data.
+    </p>
+
+    <div style="
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+        gap:12px;
+        margin-top:22px;
+    ">
+
+        <div class="xs-card">
+            <small>MARKET TREND</small>
+            <h3 id="xs-trend">SIDEWAYS</h3>
+        </div>
+
+        <div class="xs-card">
+            <small>STRUCTURE</small>
+            <h3 id="xs-structure">RANGE</h3>
+        </div>
+
+        <div class="xs-card">
+            <small>LAST EVENT</small>
+            <h3 id="xs-event">NONE</h3>
+        </div>
+
+        <div class="xs-card">
+            <small>DATA MODE</small>
+            <h3 style="color:#51D9F5;">SIMULATION</h3>
+        </div>
+
+    </div>
+
+    <div style="
+        margin-top:20px;
+        padding:16px;
+        background:#080f25;
+        border-radius:10px;
+        border:1px solid #26395b;
+    ">
+        <h3 style="color:#51D9F5;font-size:14px;">
+            STRUCTURE REFERENCE
+        </h3>
+
+        <div id="xs-levels" style="line-height:2;color:#c5d8e8;">
+            Loading simulated structure...
+        </div>
+    </div>
+
+    <p style="
+        margin-top:18px;
+        color:#849bb0;
+        font-size:11px;
+        line-height:1.7;
+    ">
+        BOS = Break of Structure. CHOCH = Change of Character.
+        These are educational definitions, not trading signals.
+        All displayed values are simulated.
+    </p>
+
+</section>
+
+<style>
+.xs-card {
+    background:rgba(24,42,76,.65);
+    border:1px solid #29486b;
+    border-radius:10px;
+    padding:16px;
+}
+.xs-card small {
+    color:#8ba9c4;
+    font-size:10px;
+    letter-spacing:1px;
+}
+.xs-card h3 {
+    color:#51D9F5;
+    font-size:17px;
+    margin:12px 0 0;
+}
+</style>
+
+<script>
+(function () {
+    const trends = [
+        {trend:"BULLISH", structure:"HIGHER HIGHS", event:"BOS"},
+        {trend:"BEARISH", structure:"LOWER LOWS", event:"CHOCH"},
+        {trend:"SIDEWAYS", structure:"RANGE", event:"NONE"}
+    ];
+
+    const selected = trends[
+        Math.floor(Math.random() * trends.length)
+    ];
+
+    document.getElementById("xs-trend").textContent =
+        selected.trend;
+
+    document.getElementById("xs-structure").textContent =
+        selected.structure;
+
+    document.getElementById("xs-event").textContent =
+        selected.event;
+
+    document.getElementById("xs-levels").innerHTML =
+        "Swing High: <strong>SIMULATED</strong><br>" +
+        "Swing Low: <strong>SIMULATED</strong><br>" +
+        "Support: <strong>SIMULATED</strong><br>" +
+        "Resistance: <strong>SIMULATED</strong>";
+})();
+</script>
+<!-- END XENTRY MARKET STRUCTURE MODULE -->
 </body>
 </html>
