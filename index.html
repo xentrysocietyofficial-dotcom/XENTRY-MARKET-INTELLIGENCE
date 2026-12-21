@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b10">
+<title>XENTRY Market Intelligence</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090b10;color:#f5f5f5;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 7%;display:flex;
+ justify-content:space-between;align-items:center;
+ border-bottom:1px solid #252832;
+}
+.logo{font-size:20px;font-weight:bold;letter-spacing:2px}
+.logo span{color:#d9ad55}
+nav a{color:#aaa;text-decoration:none;margin-left:20px;font-size:13px}
+main{max-width:1100px;margin:auto;padding:65px 22px}
+.tag{color:#d9ad55;letter-spacing:3px;font-size:11px}
+h1{font-size:clamp(34px,7vw,60px);line-height:1.1;margin:20px 0}
+h1 span{color:#d9ad55}
+.intro{color:#999;line-height:1.8;max-width:600px}
+.cards{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:16px;margin-top:45px
+}
+.card{
+ background:#11151d;border:1px solid #292e38;
+ border-radius:12px;padding:23px;
+}
+.card h3{color:#d9ad55;font-size:14px}
+.card p{color:#999;font-size:13px;line-height:1.7}
+.button{
+ display:inline-block;margin-top:25px;
+ background:#d9ad55;color:#111;
+ padding:13px 22px;border-radius:6px;
+ text-decoration:none;font-weight:bold;font-size:13px
+}
+footer{
+ border-top:1px solid #252832;
+ padding:25px;text-align:center;
+ color:#777;font-size:11px
+}
+@media(max-width:650px){
+ header{padding:20px}
+ nav{display:none}
+ main{padding-top:50px}
+ .cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">XENTRY<span> INTELLIGENCE</span></div>
+ <nav>
+  <a href="#">Home</a>
+  <a href="#analysis">Analysis</a>
+  <a href="#education">Education</a>
+ </nav>
+</header>
+
+<main>
+ <div class="tag">MARKET RESEARCH PLATFORM</div>
+ <h1>Understand The<br><span>Market Better.</span></h1>
+ <p class="intro">
+ Welcome to XENTRY Market Intelligence.
+ Explore market structures, technical analysis
+ and historical market research in one platform.
+ </p>
+
+ <a href="#analysis" class="button">EXPLORE PLATFORM</a>
+
+ <section class="cards" id="analysis">
+  <div class="card">
+   <h3>MARKET STRUCTURE</h3>
+   <p>Explore trend direction, market phases,
+   support and resistance.</p>
+  </div>
+  <div class="card">
+   <h3>TECHNICAL RESEARCH</h3>
+   <p>Learn Wyckoff, Elliott Wave, Fibonacci,
+   Harmonic Patterns and liquidity concepts.</p>
+  </div>
+  <div class="card" id="education">
+   <h3>MARKET EDUCATION</h3>
+   <p>Understand price action, candlestick
+   patterns and historical market behaviour.</p>
+  </div>
+ </section>
+</main>
+
+<footer>
+ XENTRY MARKET INTELLIGENCE<br><br>
+ Historical research and educational purposes only.
+ Not financial advice.
+</footer>
+</body>
+</html>
