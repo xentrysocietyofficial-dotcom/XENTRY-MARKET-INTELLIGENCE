@@ -1,0 +1,12 @@
+
+{
+  "name": "XENTRY Market Intelligence",
+  "short_name": "XENTRY",
+  "description": "Market Research and Intelligence Platform",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090b10",
+  "theme_color": "#090b10"
+}
