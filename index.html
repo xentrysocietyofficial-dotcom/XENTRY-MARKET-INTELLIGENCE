@@ -1,13 +1,14 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./xentry-app-icon-180.png">
-<meta name="theme-color" content="#090b10">
+<meta name="theme-color" content="#050713">
 
 <title>XENTRY Market Intelligence</title>
 
@@ -16,226 +17,305 @@
  box-sizing: border-box;
 }
 
+html {
+ scroll-behavior: smooth;
+}
+
 body {
  margin: 0;
- background: #090b10;
+ background: #050713;
  color: #f5f5f5;
  font-family: Arial, sans-serif;
+ overflow-x: hidden;
+}
+
+/* GALAXY BACKGROUND */
+#galaxy {
+ position: fixed;
+ inset: 0;
+ width: 100%;
+ height: 100%;
+ z-index: -2;
+ pointer-events: none;
+}
+
+.space-glow {
+ position: fixed;
+ inset: -30%;
+ z-index: -3;
+ pointer-events: none;
+ background:
+  radial-gradient(ellipse at 20% 35%,
+   rgba(35,65,160,0.28), transparent 38%),
+  radial-gradient(ellipse at 75% 25%,
+   rgba(110,40,160,0.22), transparent 38%),
+  radial-gradient(ellipse at 50% 80%,
+   rgba(15,90,130,0.18), transparent 42%),
+  #050713;
+ animation: nebulaMove 24s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaMove {
+ 0% {
+  transform: translate(-2%, -1%) scale(1);
+ }
+ 100% {
+  transform: translate(2%, 2%) scale(1.12);
+ }
 }
 
 /* HEADER */
 header {
- padding: 20px 7%;
+ position: relative;
+ padding: 25px 20px;
  display: flex;
- justify-content: space-between;
+ flex-direction: column;
  align-items: center;
- border-bottom: 1px solid #252832;
+ gap: 22px;
+ background: rgba(5,7,19,0.35);
+ border-bottom: 1px solid rgba(255,255,255,0.10);
+ backdrop-filter: blur(8px);
 }
 
-/* BRAND */
-.brand {
- display: flex;
- align-items: center;
- gap: 20px;
-}
-
-/* VERY LARGE LOGO */
-.logo-icon {
- width: 140px;
- height: 140px;
+.brand-logo {
+ display: block;
+ width: 520px;
+ max-width: 95%;
+ height: auto;
  object-fit: contain;
- flex-shrink: 0;
-}
-
-.logo {
- font-size: 30px;
- font-weight: bold;
- letter-spacing: 2px;
-}
-
-.logo span {
- color: #d9ad55;
+ filter: drop-shadow(0 0 15px rgba(100,140,255,0.25));
 }
 
 /* NAVIGATION */
-nav a {
- color: #aaa;
- text-decoration: none;
- margin-left: 20px;
- font-size: 13px;
+nav {
+ display: flex;
+ justify-content: center;
+ gap: 30px;
+ flex-wrap: wrap;
 }
 
-/* MAIN */
+nav a {
+ color: #b9bfd2;
+ text-decoration: none;
+ font-size: 12px;
+ letter-spacing: 2px;
+ transition: 0.3s;
+}
+
+nav a:hover {
+ color: #e5bd68;
+ text-shadow: 0 0 12px #d9ad55;
+}
+
+/* HERO */
 main {
+ position: relative;
  max-width: 1100px;
  margin: auto;
- padding: 65px 22px;
+ padding: 90px 22px;
 }
 
 .tag {
- color: #d9ad55;
- letter-spacing: 3px;
+ color: #e1b85f;
+ letter-spacing: 4px;
  font-size: 11px;
+ text-transform: uppercase;
 }
 
 h1 {
- font-size: clamp(34px, 7vw, 60px);
- line-height: 1.1;
- margin: 20px 0;
+ font-size: clamp(38px, 7vw, 70px);
+ line-height: 1.08;
+ margin: 22px 0;
+ text-shadow: 0 0 25px rgba(90,120,255,0.15);
 }
 
 h1 span {
- color: #d9ad55;
+ color: #e2b85e;
 }
 
 .intro {
- color: #999;
- line-height: 1.8;
- max-width: 600px;
-}
-
-/* CARDS */
-.cards {
- display: grid;
- grid-template-columns: repeat(3, 1fr);
- gap: 16px;
- margin-top: 45px;
-}
-
-.card {
- background: #11151d;
- border: 1px solid #292e38;
- border-radius: 12px;
- padding: 23px;
-}
-
-.card h3 {
- color: #d9ad55;
- font-size: 14px;
-}
-
-.card p {
- color: #999;
- font-size: 13px;
- line-height: 1.7;
+ color: #aab1c6;
+ line-height: 1.9;
+ max-width: 620px;
+ font-size: 15px;
 }
 
 /* BUTTON */
 .button {
  display: inline-block;
- margin-top: 25px;
- background: #d9ad55;
+ margin-top: 28px;
+ padding: 15px 26px;
+ background: linear-gradient(110deg,#d9ad55,#f2d18a);
  color: #111;
- padding: 13px 22px;
- border-radius: 6px;
+ border-radius: 5px;
  text-decoration: none;
  font-weight: bold;
+ font-size: 12px;
+ letter-spacing: 1.5px;
+ box-shadow: 0 0 25px rgba(217,173,85,0.20);
+ transition: 0.3s;
+}
+
+.button:hover {
+ transform: translateY(-3px);
+ box-shadow: 0 0 35px rgba(217,173,85,0.45);
+}
+
+/* CARDS */
+.cards {
+ display: grid;
+ grid-template-columns: repeat(3,1fr);
+ gap: 18px;
+ margin-top: 65px;
+}
+
+.card {
+ background: rgba(16,22,43,0.62);
+ border: 1px solid rgba(130,155,220,0.20);
+ border-radius: 13px;
+ padding: 28px;
+ backdrop-filter: blur(12px);
+ transition: 0.35s;
+}
+
+.card:hover {
+ transform: translateY(-7px);
+ border-color: rgba(217,173,85,0.65);
+ box-shadow: 0 10px 35px rgba(30,70,150,0.18);
+}
+
+.card h3 {
+ color: #e0b85f;
+ font-size: 14px;
+ letter-spacing: 1px;
+}
+
+.card p {
+ color: #aab1c6;
  font-size: 13px;
+ line-height: 1.8;
+}
+
+/* SECTION LABEL */
+.section-label {
+ margin-top: 85px;
+ color: #e1b85f;
+ font-size: 11px;
+ letter-spacing: 4px;
 }
 
 /* FOOTER */
 footer {
- border-top: 1px solid #252832;
- padding: 25px;
+ position: relative;
+ border-top: 1px solid rgba(255,255,255,0.10);
+ padding: 30px 20px;
  text-align: center;
- color: #777;
+ color: #7e879f;
  font-size: 11px;
+ line-height: 1.8;
+ background: rgba(5,7,19,0.45);
 }
 
 /* TABLET */
 @media(max-width:1000px) {
- .logo-icon {
-  width: 160px;
-  height: 160px;
+ .brand-logo {
+  width: 480px;
+ }
+
+ .cards {
+  grid-template-columns: repeat(2,1fr);
  }
 }
 
 /* PHONE */
 @media(max-width:650px) {
-
  header {
-  padding: 20px 15px;
+  padding: 22px 10px;
+  gap: 18px;
  }
 
- .brand {
-  gap: 16px;
-  align-items: center;
- }
-
- .logo-icon {
-  width: 180px;
-  height: 180px;
- }
-
- .logo {
-  font-size: 25px;
-  letter-spacing: 1.5px;
+ .brand-logo {
+  width: 98%;
  }
 
  nav {
-  display: none;
+  gap: 18px;
+ }
+
+ nav a {
+  font-size: 11px;
+  letter-spacing: 1px;
  }
 
  main {
-  padding: 50px 22px;
+  padding: 65px 22px;
+ }
+
+ h1 {
+  font-size: 42px;
  }
 
  .cards {
   grid-template-columns: 1fr;
+  margin-top: 45px;
  }
 
+ .card {
+  padding: 25px;
+ }
 }
 
 /* SMALL PHONE */
 @media(max-width:390px) {
-
- .logo-icon {
-  width: 145px;
-  height: 145px;
+ h1 {
+  font-size: 36px;
  }
 
- .logo {
-  font-size: 20px;
+ nav {
+  gap: 13px;
  }
+}
 
- .brand {
-  gap: 10px;
+/* REDUCED MOTION */
+@media(prefers-reduced-motion: reduce) {
+ *,
+ *::before,
+ *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
  }
-
 }
 </style>
 </head>
 
 <body>
 
+<div class="space-glow"></div>
+<canvas id="galaxy"></canvas>
+
+<!-- HEADER -->
 <header>
 
- <div class="brand">
-
-  <img
-   src="./xentry-app-icon-180.png"
-   alt="XENTRY Logo"
-   class="logo-icon"
-  >
-
-  <div class="logo">
-   XENTRY<span> INTELLIGENCE</span>
-  </div>
-
- </div>
+ <img
+  src="./xentry-header-logo.png"
+  alt="XENTRY Society"
+  class="brand-logo"
+ >
 
  <nav>
-  <a href="#">Home</a>
-  <a href="#analysis">Analysis</a>
-  <a href="#education">Education</a>
+  <a href="#">HOME</a>
+  <a href="#analysis">ANALYSIS</a>
+  <a href="#education">EDUCATION</a>
  </nav>
 
 </header>
 
+<!-- MAIN -->
 <main>
 
  <div class="tag">
-  MARKET RESEARCH PLATFORM
+  XENTRY MARKET INTELLIGENCE
  </div>
 
  <h1>
@@ -253,13 +333,18 @@ footer {
   EXPLORE PLATFORM
  </a>
 
+ <div class="section-label">
+  INTELLIGENCE SYSTEMS
+ </div>
+
  <section class="cards" id="analysis">
 
   <div class="card">
    <h3>MARKET STRUCTURE</h3>
    <p>
     Explore trend direction, market phases,
-    support and resistance.
+    support and resistance through historical
+    market research.
    </p>
   </div>
 
@@ -284,10 +369,115 @@ footer {
 </main>
 
 <footer>
- XENTRY MARKET INTELLIGENCE<br><br>
+ XENTRY MARKET INTELLIGENCE
+ <br>
  Historical research and educational purposes only.
  Not financial advice.
 </footer>
+
+<!-- GALAXY ANIMATION -->
+<script>
+(function() {
+
+ const canvas = document.getElementById("galaxy");
+ const ctx = canvas.getContext("2d");
+
+ let width;
+ let height;
+ let stars = [];
+ let animationFrame;
+ let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+ const starCount = window.innerWidth < 650 ? 90 : 180;
+
+ function resize() {
+  width = window.innerWidth;
+  height = window.innerHeight;
+
+  canvas.width = width * pixelRatio;
+  canvas.height = height * pixelRatio;
+
+  canvas.style.width = width + "px";
+  canvas.style.height = height + "px";
+
+  ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+
+  stars = [];
+
+  for(let i = 0; i < starCount; i++) {
+   stars.push({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    radius: Math.random() * 1.5 + 0.3,
+    speed: Math.random() * 0.25 + 0.05,
+    alpha: Math.random() * 0.8 + 0.2,
+    twinkle: Math.random() * 0.015 + 0.003,
+    direction: Math.random() > 0.5 ? 1 : -1
+   });
+  }
+ }
+
+ function draw() {
+
+  ctx.clearRect(0,0,width,height);
+
+  for(let star of stars) {
+
+   star.y += star.speed;
+   star.alpha += star.twinkle * star.direction;
+
+   if(star.alpha >= 1 || star.alpha <= 0.2) {
+    star.direction *= -1;
+   }
+
+   if(star.y > height) {
+    star.y = 0;
+    star.x = Math.random() * width;
+   }
+
+   ctx.beginPath();
+
+   ctx.arc(
+    star.x,
+    star.y,
+    star.radius,
+    0,
+    Math.PI * 2
+   );
+
+   ctx.fillStyle = "rgba(210,225,255," +
+    star.alpha + ")";
+
+   ctx.shadowBlur = 8;
+   ctx.shadowColor = "rgba(100,150,255,0.8)";
+   ctx.fill();
+
+  }
+
+  ctx.shadowBlur = 0;
+
+  animationFrame = requestAnimationFrame(draw);
+ }
+
+ resize();
+
+ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  draw();
+ }
+
+ window.addEventListener("resize", resize);
+
+ document.addEventListener("visibilitychange", function() {
+  if(document.hidden) {
+   cancelAnimationFrame(animationFrame);
+  } else if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+   cancelAnimationFrame(animationFrame);
+   draw();
+  }
+ });
+
+})();
+</script>
 
 </body>
 </html>
