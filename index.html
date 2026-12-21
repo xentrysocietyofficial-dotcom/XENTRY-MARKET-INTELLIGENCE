@@ -25,29 +25,30 @@ body {
 
 /* HEADER */
 header {
- padding: 18px 7%;
+ padding: 20px 7%;
  display: flex;
  justify-content: space-between;
  align-items: center;
  border-bottom: 1px solid #252832;
 }
 
-/* LOGO IMAGE */
+/* BRAND */
 .brand {
  display: flex;
  align-items: center;
- gap: 15px;
+ gap: 20px;
 }
 
+/* VERY LARGE LOGO */
 .logo-icon {
- width: 65px;
- height: 65px;
+ width: 140px;
+ height: 140px;
  object-fit: contain;
  flex-shrink: 0;
 }
 
 .logo {
- font-size: 28px;
+ font-size: 30px;
  font-weight: bold;
  letter-spacing: 2px;
 }
@@ -56,6 +57,7 @@ header {
  color: #d9ad55;
 }
 
+/* NAVIGATION */
 nav a {
  color: #aaa;
  text-decoration: none;
@@ -143,28 +145,30 @@ footer {
 /* TABLET */
 @media(max-width:1000px) {
  .logo-icon {
-  width: 75px;
-  height: 75px;
+  width: 160px;
+  height: 160px;
  }
 }
 
 /* PHONE */
 @media(max-width:650px) {
+
  header {
-  padding: 18px 15px;
+  padding: 20px 15px;
  }
 
  .brand {
-  gap: 12px;
+  gap: 16px;
+  align-items: center;
  }
 
  .logo-icon {
-  width: 90px;
-  height: 90px;
+  width: 180px;
+  height: 180px;
  }
 
  .logo {
-  font-size: 24px;
+  font-size: 25px;
   letter-spacing: 1.5px;
  }
 
@@ -173,12 +177,31 @@ footer {
  }
 
  main {
-  padding-top: 50px;
+  padding: 50px 22px;
  }
 
  .cards {
   grid-template-columns: 1fr;
  }
+
+}
+
+/* SMALL PHONE */
+@media(max-width:390px) {
+
+ .logo-icon {
+  width: 145px;
+  height: 145px;
+ }
+
+ .logo {
+  font-size: 20px;
+ }
+
+ .brand {
+  gap: 10px;
+ }
+
 }
 </style>
 </head>
@@ -211,7 +234,9 @@ footer {
 
 <main>
 
- <div class="tag">MARKET RESEARCH PLATFORM</div>
+ <div class="tag">
+  MARKET RESEARCH PLATFORM
+ </div>
 
  <h1>
   Understand The<br>
